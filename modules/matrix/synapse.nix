@@ -346,6 +346,9 @@ in
       livekitUrl = "wss://${domain}/livekit/sfu";
       port = 8120;
     };
+    # lk-jwt-service 0.9 refuses to start without it and the NixOS module has no option
+    systemd.services.lk-jwt-service.environment.LIVEKIT_FULL_ACCESS_HOMESERVERS =
+      mkIf cfg.matrix.elementCall domain;
 
     eilean.turn.enable = mkIf cfg.matrix.turn true;
 
