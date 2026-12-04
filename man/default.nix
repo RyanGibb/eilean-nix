@@ -13,9 +13,13 @@ let
       eval = import (pkgs.path + "/nixos/lib/eval-config.nix") {
         inherit system;
         modules = [
-          { nixpkgs.hostPlatform = system; }
+          {
+            nixpkgs.hostPlatform = system;
+            # the dmarcReporting.excludeRecipients example needs a domain
+            mailserver.domains = [ "example.org" ];
+          }
           ../modules/default.nix
-          nixos-mailserver.nixosModule
+          nixos-mailserver.nixosModules.default
           eon.nixosModules.default
           eon.nixosModules.acme
         ];

@@ -1,7 +1,7 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
     eon.url = "github:RyanGibb/eon";
 
     eon.inputs.nixpkgs.follows = "nixpkgs";
@@ -36,7 +36,7 @@
       nixosModules.default = {
         imports = [
           ./modules/default.nix
-          nixos-mailserver.nixosModule
+          nixos-mailserver.nixosModules.default
           eon.nixosModules.default
           eon.nixosModules.acme
           {

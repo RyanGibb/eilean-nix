@@ -55,7 +55,6 @@ in
           {
             useACMEHost = subdomain;
           };
-      localDnsResolver = false;
     };
 
     services.nginx.enable = true;
